@@ -1,9 +1,9 @@
 jdk:
   - openjdk17
 env:
-  RELEASE_VERSION: "1.17.n"
+  RELEASE_VERSION: "1.18.n-chimahon.1"
 before_install:
   - mkdir -p app/build/outputs/aar
-  - wget -O app/build/outputs/aar/aniyomi-mpv-lib-release.aar https://github.com/jmir1/mpv-android/releases/download/$RELEASE_VERSION/aniyomi-mpv-lib-$RELEASE_VERSION.aar
+  - wget -O app/build/outputs/aar/aniyomi-mpv-lib-release.aar https://github.com/bee-san/aniyomi-mpv-lib/releases/download/$RELEASE_VERSION/aniyomi-mpv-lib-$RELEASE_VERSION.aar
 install:
   - ./gradlew app:publishBarPublicationToMavenLocal
