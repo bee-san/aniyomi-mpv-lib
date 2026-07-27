@@ -6,7 +6,7 @@ ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 OUTPUT_PATH=${1:-"$ROOT_DIR/aniyomi-mpv-lib-source.tar.gz"}
 OUTPUT_PATH=$(realpath -m "$OUTPUT_PATH")
 DEPS_DIR="$ROOT_DIR/buildscripts/deps"
-GAS_PREPROCESSOR="$ROOT_DIR/buildscripts/bin/gas-preprocessor.pl"
+GAS_PREPROCESSOR="$ROOT_DIR/buildscripts/sdk/bin/gas-preprocessor.pl"
 
 . "$ROOT_DIR/buildscripts/include/depinfo.sh"
 
@@ -51,8 +51,8 @@ mkdir -p "$SOURCE_ROOT"
 
 git -C "$ROOT_DIR" archive HEAD | tar -x -C "$SOURCE_ROOT"
 cp -a "$DEPS_DIR" "$SOURCE_ROOT/buildscripts/deps"
-mkdir -p "$SOURCE_ROOT/buildscripts/bin"
-cp "$GAS_PREPROCESSOR" "$SOURCE_ROOT/buildscripts/bin/gas-preprocessor.pl"
+mkdir -p "$SOURCE_ROOT/buildscripts/sdk/bin"
+cp "$GAS_PREPROCESSOR" "$SOURCE_ROOT/buildscripts/sdk/bin/gas-preprocessor.pl"
 find "$SOURCE_ROOT/buildscripts/deps" -name .git -type f -delete
 find "$SOURCE_ROOT/buildscripts/deps" -name .git -type d -prune -exec rm -rf {} +
 

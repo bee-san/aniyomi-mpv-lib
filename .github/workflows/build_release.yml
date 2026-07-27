@@ -69,7 +69,7 @@ jobs:
           java -version
           ./gradlew --version
           cat buildscripts/sdk/android-ndk-r27c/source.properties
-          sha256sum buildscripts/bin/gas-preprocessor.pl
+          sha256sum buildscripts/sdk/bin/gas-preprocessor.pl
         } > toolchain-evidence.txt 2>&1
         tar \
           --sort=name \
