@@ -79,7 +79,7 @@ elif [ -z "${os_ndk}" ]; then
 	ln -s "android-sdk-$os/ndk/${v_ndk_n}" "android-ndk-${v_ndk}"
 else
 	echo "Downloading NDK."
-	$WGET "http://dl.google.com/android/repository/android-ndk-${v_ndk}-${os_ndk}.zip"
+	$WGET "https://dl.google.com/android/repository/android-ndk-${v_ndk}-${os_ndk}.zip"
 	unzip -q "android-ndk-${v_ndk}-${os_ndk}.zip"
 	rm "android-ndk-${v_ndk}-${os_ndk}.zip"
 fi
@@ -90,8 +90,17 @@ fi
 
 # gas-preprocessor
 mkdir -p bin
-$WGET "https://github.com/FFmpeg/gas-preprocessor/raw/master/gas-preprocessor.pl" \
+$WGET "https://raw.githubusercontent.com/FFmpeg/gas-preprocessor/${v_gas_preprocessor}/gas-preprocessor.pl" \
 	-O bin/gas-preprocessor.pl
+if command -v sha256sum >/dev/null; then
+	gas_preprocessor_sha256=$(sha256sum bin/gas-preprocessor.pl | cut -d ' ' -f 1)
+else
+	gas_preprocessor_sha256=$(shasum -a 256 bin/gas-preprocessor.pl | cut -d ' ' -f 1)
+fi
+if [ "$gas_preprocessor_sha256" != "$v_gas_preprocessor_sha256" ]; then
+	echo "gas-preprocessor SHA-256 mismatch" >&2
+	exit 255
+fi
 chmod +x bin/gas-preprocessor.pl
 
 cd ..
